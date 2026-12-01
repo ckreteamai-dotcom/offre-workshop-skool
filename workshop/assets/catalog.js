@@ -109,8 +109,8 @@ window.SKOOL_CATALOG = {
      taken = places déjà vendues. Sans serveur, à mettre à jour à la main après chaque vente
      (les alertes « plus que X places » se basent dessus). Avec serveur, il est ignoré. */
   sessions: [
-    { id: "db-2026-12-07", formula: "debutant",         start: "2026-12-07", end: "2026-12-11", taken: 0 },
-    { id: "pf-2026-12-17", formula: "perfectionnement", start: "2026-12-17", end: "2026-12-18", taken: 0 },
-    { id: "cp-2027-01-04", formula: "complet",          start: "2027-01-04", end: "2027-01-15", taken: 0 }
+    { id: "db-2026-12-07", formula: "debutant",         start: "2026-12-07", end: "2026-12-11", taken: 4 },
+    { id: "pf-2026-12-17", formula: "perfectionnement", start: "2026-12-17", end: "2026-12-18", taken: 2 },
+    { id: "cp-2027-01-04", formula: "complet",          start: "2027-01-04", end: "2027-01-15", taken: 2 }
   ]
 };
