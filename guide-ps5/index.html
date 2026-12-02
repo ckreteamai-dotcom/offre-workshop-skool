@@ -51,6 +51,8 @@ button .rond svg{width:15px;height:15px;stroke:var(--blanc)}
 .merci{display:none;margin-top:28px;background:var(--noir);color:var(--blanc);border-radius:28px;padding:clamp(22px,3.4vw,34px);max-width:560px}
 .merci b{display:block;font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(18px,2.4vw,24px);line-height:1.8}
 .merci p{color:#b9b9b9;margin-top:8px}
+.merci .spam{margin-top:16px;background:var(--rouge);color:var(--blanc);border-radius:18px;padding:14px 18px;font-size:16px}
+.merci .spam strong{display:block;text-transform:uppercase;letter-spacing:.04em;font-size:14px;margin-bottom:2px}
 body.envoye form{display:none}body.envoye .merci{display:block}
 footer{position:relative;max-width:1080px;margin:0 auto;padding:0 max(16px,4vw) 32px;font-size:13px;color:var(--texte-sec)}
 @media(max-width:760px){.cols{grid-template-columns:1fr}.couv{max-width:220px;order:-1}.deco .a{width:60px}.deco .b{width:90px}}
@@ -79,7 +81,8 @@ footer{position:relative;max-width:1080px;margin:0 auto;padding:0 max(16px,4vw) 
 
       <div class="merci" role="status">
         <b>C'est parti, regarde ta boîte mail</b>
-        <p>Le guide vient de partir à <span id="ou"></span>. Si tu ne le vois pas d'ici une minute, regarde dans tes spams ou tes promotions.</p>
+        <p>Le guide vient de partir à <span id="ou"></span>. Le mail s'appelle « Ton guide PS5 est prêt », envoyé par Sergey (CERËGA).</p>
+        <p class="spam"><strong>Tu ne le vois pas ?</strong> Il est peut-être dans tes spams ou dans l'onglet Promotions. Ouvre-le et clique sur « Non-spam » pour bien recevoir la suite.</p>
       </div>
     </div>
     <div class="couv"><video src="m/boucle_hero.mp4" poster="m/couv-ps5.jpg" autoplay muted loop playsinline aria-label="Le rendu final en boucle : la PS5 tourne, se démonte puis se remonte"></video></div>
