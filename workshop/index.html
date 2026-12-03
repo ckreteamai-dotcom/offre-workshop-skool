@@ -71,14 +71,25 @@
   </style>
   <div class="sec-head"><div><span class="kicker">Ils sont passés par FORMATION IA</span><h2>Ce qu'ils en disent.</h2></div><p class="mut">Réalisateurs, vidéastes, dessinateurs : ils ont été formés par Sergey. Clique sur un témoignage pour le mettre en grand.</p></div>
   <div class="tms" id="tms">
-    <figure class="tm une"><div class="tm-ecran"><video controls playsinline preload="metadata" src="https://d2ol7oe51mr4n9.cloudfront.net/user_35L5z49hVTNVyjYKS3OQA8QqToU/a8a94421-4d7a-4149-9a74-551feb03dc9f.mp4#t=4" aria-label="Témoignage vidéo de Marius Doicov"></video></div><figcaption><div><b>Marius Doicov</b><small>Réalisateur de clips, de pubs et de bandes-annonces</small></div><span>2:19</span></figcaption></figure>
-    <figure class="tm"><div class="tm-ecran"><video controls playsinline preload="metadata" src="https://d2ol7oe51mr4n9.cloudfront.net/user_35L5z49hVTNVyjYKS3OQA8QqToU/098bda33-b769-4ad5-bbfd-53450fc3c6c4.mp4#t=4" aria-label="Témoignage vidéo de Nicolas Capus"></video></div><figcaption><div><b>Nicolas Capus</b><small>Réalisateur de cinéma</small></div><span>1:24</span></figcaption></figure>
+    <figure class="tm une"><div class="tm-ecran"><video controls playsinline preload="metadata" src="https://d2ol7oe51mr4n9.cloudfront.net/user_35L5z49hVTNVyjYKS3OQA8QqToU/098bda33-b769-4ad5-bbfd-53450fc3c6c4.mp4#t=4" aria-label="Témoignage vidéo de Nicolas Capus"></video></div><figcaption><div><b>Nicolas Capus</b><small>Réalisateur de cinéma</small></div><span>1:24</span></figcaption></figure>
+    <figure class="tm"><div class="tm-ecran"><video controls playsinline preload="metadata" src="https://d2ol7oe51mr4n9.cloudfront.net/user_35L5z49hVTNVyjYKS3OQA8QqToU/a8a94421-4d7a-4149-9a74-551feb03dc9f.mp4#t=4" aria-label="Témoignage vidéo de Marius Doicov"></video></div><figcaption><div><b>Marius Doicov</b><small>Réalisateur de clips, de pubs et de bandes-annonces</small></div><span>2:19</span></figcaption></figure>
     <figure class="tm"><div class="tm-ecran"><video controls playsinline preload="metadata" src="https://d2ol7oe51mr4n9.cloudfront.net/user_35L5z49hVTNVyjYKS3OQA8QqToU/473d8d46-54d4-40c6-bae5-218704cc138f.mp4#t=4" aria-label="Témoignage vidéo de Nicolas Morgan"></video></div><figcaption><div><b>Nicolas Morgan</b><small>Réalisateur dans le spectacle vivant</small></div><span>1:02</span></figcaption></figure>
     <figure class="tm"><div class="tm-ecran"><video controls playsinline preload="metadata" src="https://d2ol7oe51mr4n9.cloudfront.net/user_35L5z49hVTNVyjYKS3OQA8QqToU/018e6bfd-8e7e-4dbc-be75-12477c912cc2.mp4#t=4" aria-label="Témoignage vidéo de Florence Domaret"></video></div><figcaption><div><b>Florence Domaret</b><small>Character designer dans le cinéma d'animation</small></div><span>2:06</span></figcaption></figure>
   </div>
   <script>
   (function(){var box=document.getElementById('tms');if(!box)return;var cs=[].slice.call(box.querySelectorAll('.tm'));
-   function une(c){if(c.classList.contains('une'))return;cs.forEach(function(x){var v=x.querySelector('video');if(x!==c&&v&&!v.paused)v.pause();x.classList.remove('une')});c.classList.add('une');box.insertBefore(c,box.firstChild)}
+   var calme=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,occupe=false;
+   function une(c){if(occupe||c.classList.contains('une'))return;
+    var top=box.querySelector('.tm.une');
+    cs.forEach(function(x){var v=x.querySelector('video');if(x!==c&&v&&!v.paused)v.pause()});
+    var avant=cs.map(function(x){return x.getBoundingClientRect()});
+    /* échange : le choisi monte, celui du haut prend sa place */
+    var mark=document.createComment('');box.insertBefore(mark,c);box.insertBefore(c,top);box.insertBefore(top,mark);box.removeChild(mark);
+    top.classList.remove('une');c.classList.add('une');
+    if(calme||!c.animate)return;occupe=true;
+    cs.forEach(function(x,i){var a=avant[i],n=x.getBoundingClientRect();if(!a.width||!n.width)return;
+     x.animate([{transform:'translate('+(a.left-n.left)+'px,'+(a.top-n.top)+'px) scale('+(a.width/n.width)+','+(a.height/n.height)+')',transformOrigin:'0 0'},{transform:'none',transformOrigin:'0 0'}],{duration:650,easing:'cubic-bezier(.76,0,.24,1)'})});
+    setTimeout(function(){occupe=false},680)}
    cs.forEach(function(c){c.addEventListener('click',function(){une(c)});c.querySelector('video').addEventListener('play',function(){une(c)})});})();
   </script>
 </div></section>
