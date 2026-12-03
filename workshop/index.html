@@ -54,6 +54,35 @@
   <div class="formulas" data-widget="formulas"></div>
 </div></section>
 
+<section id="temoignages" class="temo"><div class="wrap">
+  <style>
+  .temo{background:var(--ink2)}
+  .tms{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .tm{margin:0;background:#fff;color:var(--ink);border:2.5px solid #000;border-radius:var(--r);box-shadow:6px 6px 0 var(--red);padding:12px;display:flex;flex-direction:column;gap:10px;cursor:pointer}
+  .tm.une{grid-column:1/-1;cursor:default}
+  .tm-ecran{border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/9}
+  .tm video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
+  .tm figcaption{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:0 4px 4px}
+  .tm figcaption b{display:block;font:800 16px/1.2 var(--f-d);text-transform:uppercase;letter-spacing:-.01em}
+  .tm.une figcaption b{font-size:clamp(18px,2.2vw,26px)}
+  .tm figcaption small{display:block;color:#5B5651;font-size:14px;margin-top:4px}
+  .tm figcaption span{font:700 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;color:#5B5651;padding-top:4px;flex:none}
+  @media(max-width:700px){.tms{grid-template-columns:1fr}}
+  </style>
+  <div class="sec-head"><div><span class="kicker">Ils sont passés par FORMATION IA</span><h2>Ce qu'ils en disent.</h2></div><p class="mut">Réalisateurs, vidéastes, dessinateurs : ils ont été formés par Sergey. Clique sur un témoignage pour le mettre en grand.</p></div>
+  <div class="tms" id="tms">
+    <figure class="tm une"><div class="tm-ecran"><video controls playsinline preload="metadata" src="https://d2ol7oe51mr4n9.cloudfront.net/user_35L5z49hVTNVyjYKS3OQA8QqToU/a8a94421-4d7a-4149-9a74-551feb03dc9f.mp4#t=4" aria-label="Témoignage vidéo de Marius Doicov"></video></div><figcaption><div><b>Marius Doicov</b><small>Réalisateur de clips, de pubs et de bandes-annonces</small></div><span>2:19</span></figcaption></figure>
+    <figure class="tm"><div class="tm-ecran"><video controls playsinline preload="metadata" src="https://d2ol7oe51mr4n9.cloudfront.net/user_35L5z49hVTNVyjYKS3OQA8QqToU/098bda33-b769-4ad5-bbfd-53450fc3c6c4.mp4#t=4" aria-label="Témoignage vidéo de Nicolas Capus"></video></div><figcaption><div><b>Nicolas Capus</b><small>Réalisateur de cinéma</small></div><span>1:24</span></figcaption></figure>
+    <figure class="tm"><div class="tm-ecran"><video controls playsinline preload="metadata" src="https://d2ol7oe51mr4n9.cloudfront.net/user_35L5z49hVTNVyjYKS3OQA8QqToU/473d8d46-54d4-40c6-bae5-218704cc138f.mp4#t=4" aria-label="Témoignage vidéo de Nicolas Morgan"></video></div><figcaption><div><b>Nicolas Morgan</b><small>Réalisateur dans le spectacle vivant</small></div><span>1:02</span></figcaption></figure>
+    <figure class="tm"><div class="tm-ecran"><video controls playsinline preload="metadata" src="https://d2ol7oe51mr4n9.cloudfront.net/user_35L5z49hVTNVyjYKS3OQA8QqToU/018e6bfd-8e7e-4dbc-be75-12477c912cc2.mp4#t=4" aria-label="Témoignage vidéo de Florence Domaret"></video></div><figcaption><div><b>Florence Domaret</b><small>Character designer dans le cinéma d'animation</small></div><span>2:06</span></figcaption></figure>
+  </div>
+  <script>
+  (function(){var box=document.getElementById('tms');if(!box)return;var cs=[].slice.call(box.querySelectorAll('.tm'));
+   function une(c){if(c.classList.contains('une'))return;cs.forEach(function(x){var v=x.querySelector('video');if(x!==c&&v&&!v.paused)v.pause();x.classList.remove('une')});c.classList.add('une');box.insertBefore(c,box.firstChild)}
+   cs.forEach(function(c){c.addEventListener('click',function(){une(c)});c.querySelector('video').addEventListener('play',function(){une(c)})});})();
+  </script>
+</div></section>
+
 <section><div class="wrap">
   <div class="sec-head"><div><span class="kicker">Skool</span><h2>Membre ou pas, tu y gagnes.</h2></div><p class="mut">Le Skool, c'est notre école en ligne : cours, lives, exercices, concours et une communauté de créateurs IA.</p></div>
   <div class="perks2">
@@ -72,48 +101,6 @@
     <a class="btn btn-ghost" style="margin-top:22px" href="reserver.html">Voir tout le calendrier <span class="arr">→</span></a>
   </div>
   <div><div class="mascot-slot  " data-m="cerega" data-pose="calendrier" style="max-width:420px;margin:0 auto"></div></div>
-</div></section>
-
-<section id="temoignages" class="temo"><div class="wrap">
-  <style>
-  .temo{background:var(--ink2)}
-  .temo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px;margin-top:8px}
-  .temo-card{background:var(--ink);border:2.5px solid #000;border-radius:var(--r);box-shadow:6px 6px 0 var(--red);overflow:hidden;display:flex;flex-direction:column}
-  .temo-card video{display:block;width:100%;aspect-ratio:16/9;background:#000;object-fit:cover}
-  .temo-body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:12px}
-  .temo-body h3{font-size:20px}
-  .temo-job{color:var(--mut);font-size:14px;margin-top:-6px}
-  .temo-quote{font:700 18px/1.35 var(--f-d);letter-spacing:-.01em;border-left:4px solid var(--red);padding-left:12px}
-  .temo-res{margin:0;padding-left:18px;color:var(--mut);font-size:15px}
-  .temo-res li{margin:4px 0}
-  </style>
-  <div class="sec-head"><div><span class="kicker">Témoignages</span><h2>Ils sont passés par là.</h2></div><p class="mut">Ils ont suivi la formation avec Sergey. Ce qu'ils ont réalisé, et ce que ça a changé pour eux.</p></div>
-  <div class="temo-grid">
-    <article class="temo-card reveal">
-      <video controls playsinline preload="metadata" src="https://d2ol7oe51mr4n9.cloudfront.net/user_35L5z49hVTNVyjYKS3OQA8QqToU/52147981-bdf0-4eeb-bbf4-865804c37b36.mp4#t=1.5" aria-label="Témoignage vidéo de Nicolas Capus"></video>
-      <div class="temo-body">
-        <h3>Nicolas Capus</h3><div class="temo-job">Réalisateur</div>
-        <p class="temo-quote">« Pour la faire très courte, ça a changé ma vie. »</p>
-        <ul class="temo-res"><li>Court-métrage « Ketchup Moutarde » réalisé avec l'aide de Sergey</li><li>20 entretiens d'embauche la semaine où il l'a publié sur LinkedIn</li><li>Prix du meilleur scénario à Monaco</li></ul>
-      </div>
-    </article>
-    <article class="temo-card reveal">
-      <video controls playsinline preload="metadata" src="https://d2ol7oe51mr4n9.cloudfront.net/user_35L5z49hVTNVyjYKS3OQA8QqToU/4b58f6dd-7401-4eab-add6-bbe738a26e16.mp4#t=1.5" aria-label="Témoignage vidéo de Nicolas Morgan"></video>
-      <div class="temo-body">
-        <h3>Nicolas Morgan</h3><div class="temo-job">Vidéaste, théâtre et opéra</div>
-        <p class="temo-quote">« Si vous voulez faire une formation avec Sergey, n'hésitez pas, c'est le boss. »</p>
-        <ul class="temo-res"><li>2 clips et 1 court-métrage en deux semaines</li><li>Des projets et des contrats obtenus grâce à l'IA</li><li>Sergey est resté joignable après la formation</li></ul>
-      </div>
-    </article>
-    <article class="temo-card reveal">
-      <video controls playsinline preload="metadata" src="https://d2ol7oe51mr4n9.cloudfront.net/user_35L5z49hVTNVyjYKS3OQA8QqToU/45bcb796-2648-4be1-afeb-da71a3c5eb96.mp4#t=1.5" aria-label="Témoignage vidéo de Florence Domaret"></video>
-      <div class="temo-body">
-        <h3>Florence Domaret</h3><div class="temo-job">Dessinatrice en animation depuis plus de 30 ans</div>
-        <p class="temo-quote">« Je savais comment fabriquer de A à Z et être autonome. »</p>
-        <ul class="temo-res"><li>2 courts-métrages réalisés pendant la formation</li><li>Des contenus Instagram jusqu'à 475 000 vues</li><li>A monté sa boîte avec sa sœur, formée elle aussi</li></ul>
-      </div>
-    </article>
-  </div>
 </div></section>
 
 <section class="light" id="faq"><div class="wrap">
